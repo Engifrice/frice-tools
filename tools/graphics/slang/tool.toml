@@ -1,22 +1,24 @@
 # Slang: the official release binaries, repackaged.
 #
-# Ships slangc and what it loads at run time:
-#   slang-compiler     the compiler itself (slangc links to it)
-#   slang-glslang      glslang and SPIRV-Tools; every SPIR-V output needs it
+# Ships slangc, slangd and what they load at run time:
+#   slangd             the language server (editor tooling), the same build as
+#                      slangc so both agree on the language
+#   slang-compiler     the compiler itself (slangc and slangd link to it)
+#   slang-glslang      glslang and SPIR-V-Tools; every SPIR-V output needs it
 #                      (without it: "failed to load downstream compiler 'spirv-opt'")
 #   slang-glsl-module  the precompiled GLSL compatibility module, for GLSL input
 #   slang-standard-module-<version>/
 #                      modules for experimental imports such as slang.neural
 #                      (used with -experimental-feature)
 # Left out: slang-llvm (CPU targets, 84 MB on Windows, 152 MB on Linux), slang-rt,
-# gfx, the slang, slangd and slangi programs, headers, import libraries, CMake
-# files and documentation.
+# gfx, the slang and slangi programs, headers, import libraries, CMake files and
+# documentation.
 #
 # DXIL output also needs DXC's dxcompiler, which comes with the DXC tool
 # (Windows only): pass its folder with -dxc-path or setDownstreamCompilerPath.
 #
 # Layout: Windows keeps everything in bin/. Linux and macOS keep bin/ and lib/:
-# slangc finds its libraries through RUNPATH $ORIGIN/../lib (Linux) and
+# slangc and slangd finds their libraries through RUNPATH $ORIGIN/../lib (Linux) and
 # @loader_path/../lib (macOS), and slang-compiler finds the modules next to
 # itself. The archives' unversioned names (libslang.so and so on) are symbolic
 # links that are not shipped; slangc and slang-compiler load the real,
@@ -74,6 +76,7 @@ strategy = "repackage"
 [build.windows]
 pick = [
     "bin/slangc.exe",
+    "bin/slangd.exe",
     "bin/slang-compiler.dll",
     "bin/slang-glslang.dll",
     "bin/slang-glsl-module.dll",
@@ -83,6 +86,7 @@ pick = [
 [build.linux]
 pick = [
     "bin/slangc",
+    "bin/slangd",
     "lib/libslang-compiler.so.*",
     "lib/libslang-glslang-*.so",
     "lib/libslang-glsl-module-*.so",
@@ -92,6 +96,7 @@ pick = [
 [build.macos]
 pick = [
     "bin/slangc",
+    "bin/slangd",
     "lib/libslang-compiler.*.dylib",
     "lib/libslang-glslang-*.dylib",
     "lib/libslang-glsl-module-*.dylib",
@@ -100,6 +105,7 @@ pick = [
 
 [executables]
 slangc = "bin/slangc"
+slangd = "bin/slangd"
 
 [[smoke]]
 entrypoint    = "slangc"
@@ -147,3 +153,9 @@ args          = ["{smoke}/compute.slang", "-target", "dxil-asm", "-entry", "main
                  "-dxc-path", "{stage}/../dxc/bin"]
 platforms     = ["windows-x86_64", "windows-arm64"]
 expect_output = "dx.op."
+
+# slangd serves LSP over stdin: with stdin closed it exits 0 at once, but only
+# once it has loaded slang-compiler (without it: exit 127 on a missing library).
+[[smoke]]
+entrypoint  = "slangd"
+expect_exit = 0
