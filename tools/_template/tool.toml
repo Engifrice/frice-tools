@@ -13,7 +13,7 @@ homepage         = "https://example.com/"
 version          = "1.0.0"     # lowercase, no leading v, '-' and '+' written as '_'
 upstream_version = "v1.0.0"    # the upstream tag or version, verbatim
 license          = ["MIT"]     # SPDX identifiers of what ships
-platforms        = ["windows-x86_64", "windows-arm64", "linux-x86_64", "linux-arm64", "macos-arm64"]
+platforms        = ["windows-x86_64", "windows-arm64", "linux-x86_64", "linux-arm64", "macos-x86_64", "macos-arm64"]
 
 # One source for every platform (as here), or one [source.<platform>] table per
 # platform. A git source uses: git = "https://...", ref = "<tag>", commit = "<40 hex>".
