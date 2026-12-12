@@ -8,7 +8,8 @@
 # cmake finds its data at <bin>/../share/cmake-<major>.<minor>, so the bin/
 # and share/ layout is kept. The macOS archive wraps everything in
 # CMake.app/Contents/, which strip_components removes to get the same layout.
-# The macOS binary is universal and signed by Kitware; it ships unchanged.
+# The macOS binary is universal (x86_64 + arm64) and signed by Kitware; both
+# macOS platforms ship the same archive unchanged.
 #
 # LICENSES/ holds doc/cmake/ from the release archives with '/' turned into
 # '-' and LF line endings. The macOS build does not bundle curl, nghttp2 or
@@ -21,7 +22,7 @@ homepage         = "https://cmake.org/"
 version          = "4.4.4"
 upstream_version = "v4.4.4"
 license          = ["BSD-3-Clause", "Apache-2.0", "curl", "BSD-2-Clause", "0BSD", "MIT", "Zlib"]
-platforms        = ["windows-x86_64", "windows-arm64", "linux-x86_64", "linux-arm64", "macos-arm64"]
+platforms        = ["windows-x86_64", "windows-arm64", "linux-x86_64", "linux-arm64", "macos-x86_64", "macos-arm64"]
 
 # Hashes match cmake-4.4.4-SHA-256.txt from the release.
 [source.windows-x86_64]
@@ -43,6 +44,11 @@ strip_components = 1
 url              = "https://github.com/Kitware/CMake/releases/download/v4.4.4/cmake-4.4.4-linux-aarch64.tar.gz"
 sha256           = "a1b6cc63636a0e55c63257cf3315a8a5f129e42fade25db1afea4ff8ab06f25e"
 strip_components = 1
+
+[source.macos-x86_64]
+url              = "https://github.com/Kitware/CMake/releases/download/v4.4.4/cmake-4.4.4-macos-universal.tar.gz"
+sha256           = "4b7b73704b1db9b374e5c9ab8e17ac6148b817b6396ee75cd94a852cbac9d305"
+strip_components = 3
 
 [source.macos-arm64]
 url              = "https://github.com/Kitware/CMake/releases/download/v4.4.4/cmake-4.4.4-macos-universal.tar.gz"
