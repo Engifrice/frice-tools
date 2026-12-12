@@ -59,6 +59,18 @@ lib_prefix = "lib"
 lib_suffix = ".so"
 build_env  = { LDFLAGS = "-s" }
 
+[platforms.macos-x86_64]
+os         = "macos"
+isa        = "x86_64"
+# macOS 26 because Slang's release binaries require it (minimum OS 26.0).
+# GitHub's Intel runner: macOS 26 is the last macOS for Intel Macs, and
+# every Intel Mac it runs on has AVX2 (x86-64-v3).
+runner     = "macos-26-intel"
+exe_suffix = ""
+lib_prefix = "lib"
+lib_suffix = ".dylib"
+build_env  = { MACOSX_DEPLOYMENT_TARGET = "26.0" }
+
 [platforms.macos-arm64]
 os         = "macos"
 isa        = "arm64"
