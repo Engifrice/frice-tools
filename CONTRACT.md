@@ -21,6 +21,7 @@ the engine's `OS` and `ISA` enum names in lowercase, joined by `-`:
 | `windows-arm64`  | Windows, ARM64  |
 | `linux-x86_64`   | Linux, X86_64   |
 | `linux-arm64`    | Linux, ARM64    |
+| `macos-x86_64`   | MacOS, X86_64   |
 | `macos-arm64`    | MacOS, ARM64    |
 
 `platforms.toml` is the source of truth for this list. Mobile platforms and
