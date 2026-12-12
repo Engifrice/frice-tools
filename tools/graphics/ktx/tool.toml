@@ -35,7 +35,7 @@ homepage         = "https://github.com/KhronosGroup/KTX-Software"
 version          = "4.4.2"
 upstream_version = "v4.4.2"
 license          = ["Apache-2.0", "BSD-1-Clause", "BSD-3-Clause", "MIT", "Zlib", "LicenseRef-fmt"]
-platforms        = ["windows-x86_64", "windows-arm64", "linux-x86_64", "linux-arm64", "macos-arm64"]
+platforms        = ["windows-x86_64", "windows-arm64", "linux-x86_64", "linux-arm64", "macos-x86_64", "macos-arm64"]
 
 [source]
 git    = "https://github.com/KhronosGroup/KTX-Software.git"
