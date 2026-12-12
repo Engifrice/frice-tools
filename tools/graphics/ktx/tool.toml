@@ -14,8 +14,8 @@
 # ETC textures to OpenGL; the ktx tool does not use it. Tests are off too.
 #
 # The source is the git tag, not an archive: the version is taken from
-# 'git describe'. The ASTC encoder uses AVX2 on x86_64 (upstream's default)
-# and NEON on arm64.
+# 'git describe'. The ASTC encoder uses AVX2 on x86_64 (upstream's default),
+# except SSE4.1 on macos-x86_64 (see [build.macos-x86_64]), and NEON on arm64.
 #
 # Windows builds use clang-cl (Visual Studio's LLVM tools), not MSVC's cl:
 # upstream builds its Windows releases and all its arm64 CI with clang-cl and
@@ -68,6 +68,15 @@ env = { CC = "clang-cl", CXX = "clang-cl" }
 # CPATH and the default directories, so KTX's own copy always wins.
 [build.macos]
 env = { CFLAGS = "-I{src}/other_include" }
+
+# SSE4.1 instead of AVX2 for the ASTC encoder. astc-encoder gives its AVX2
+# library the Mach-O architecture x86_64h (it is meant as one slice of a
+# universal binary), while the rest of KTX is x86_64, so the linker ignores
+# the library ("found architecture 'x86_64h', required architecture
+# 'x86_64'") and the astcenc_* symbols are undefined. Its SSE4.1 library is
+# x86_64. Only ASTC encoding on Intel Macs is slower for it.
+[build.macos-x86_64]
+args = ["-DASTCENC_ISA_SSE41=ON"]
 
 [executables]
 ktx = "bin/ktx"
