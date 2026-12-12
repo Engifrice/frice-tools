@@ -36,8 +36,22 @@ Built by Martin Riedl's FFmpeg build server, release build 9.0.2
   tip of the branch when the build was made). The script's `version/` folder
   still names FFmpeg 9.0.1; the build server built the 9.0.2 release tarball
   below with it.
-- `macos-versions.txt` next to this file is the build's own record, published
+- `macos-arm64-versions.txt` next to this file is the build's own record, published
   with it: the FFmpeg configure line and the version of every library linked
   into the build.
+- FFmpeg: release 9.0.2, https://ffmpeg.org/releases/ffmpeg-9.0.2.tar.xz
+  (git tag `n9.0.2`, commit `946fcce07b6dcd0331c8cc609192aeff5e1924f8`).
+
+## macOS (x86_64)
+
+Built by Martin Riedl's FFmpeg build server, release build 9.0.2
+(`1789931006_9.0.2`, 20 September 2026), 15 minutes before the arm64 build
+above.
+
+- Build script: https://git.martin-riedl.de/ffmpeg/build-script, as for the
+  arm64 build.
+- `macos-x86_64-versions.txt` next to this file is the build's own record,
+  published with it: the FFmpeg configure line and the version of every
+  library linked into the build (the same versions as the arm64 build).
 - FFmpeg: release 9.0.2, https://ffmpeg.org/releases/ffmpeg-9.0.2.tar.xz
   (git tag `n9.0.2`, commit `946fcce07b6dcd0331c8cc609192aeff5e1924f8`).

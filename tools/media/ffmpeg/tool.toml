@@ -16,7 +16,8 @@
 #
 # macOS: Martin Riedl's static, signed GPL builds of exactly 9.0.2, one zip per
 # program. Each program is picked wherever it sits in its zip (at the root
-# or below one folder).
+# or below one folder). Each architecture has its own build number on the
+# build server (amd64 is x86_64).
 #
 # Linux loads its libraries through their sonames (libavcodec.so.63 and so
 # on), which the archives store as symbolic links; picking them by name ships
@@ -40,7 +41,7 @@ homepage         = "https://ffmpeg.org/"
 version          = "9.0.2"
 upstream_version = "n9.0.2"
 license          = ["GPL-3.0-or-later"]
-platforms        = ["windows-x86_64", "windows-arm64", "linux-x86_64", "linux-arm64", "macos-arm64"]
+platforms        = ["windows-x86_64", "windows-arm64", "linux-x86_64", "linux-arm64", "macos-x86_64", "macos-arm64"]
 
 # Hashes for BtbN builds match the SHA-256 digests on the release page.
 [source.windows-x86_64]
@@ -64,6 +65,14 @@ sha256           = "d0a01c8a3c2e31f8613b42c2f7190869e2b87bb3044748702ec4fef71c0b
 strip_components = 1
 
 # Hashes match ffmpeg.zip.sha256 and ffprobe.zip.sha256 next to each zip.
+[[source.macos-x86_64]]
+url    = "https://ffmpeg.martin-riedl.de/download/macos/amd64/1789931006_9.0.2/ffmpeg.zip"
+sha256 = "7c6b4125b191cbf773832dc51f424cf2b6bb7da43007d1e066f95909e47cacd4"
+
+[[source.macos-x86_64]]
+url    = "https://ffmpeg.martin-riedl.de/download/macos/amd64/1789931006_9.0.2/ffprobe.zip"
+sha256 = "2322438ed2f6319a691291b247d09c69dcaa3a982460d1f269a7e1af335cfdfd"
+
 [[source.macos-arm64]]
 url    = "https://ffmpeg.martin-riedl.de/download/macos/arm64/1789931890_9.0.2/ffmpeg.zip"
 sha256 = "c8ed4c4e6978a03c485edbfe4e0a5dc2380f8a30bba5150531b31b094492d924"
@@ -154,4 +163,4 @@ platforms     = ["windows-x86_64", "windows-arm64", "linux-x86_64", "linux-arm64
 entrypoint    = "ffmpeg"
 args          = ["-hide_banner", "-encoders"]
 expect_output = "h264_videotoolbox"
-platforms     = ["macos-arm64"]
+platforms     = ["macos-x86_64", "macos-arm64"]
