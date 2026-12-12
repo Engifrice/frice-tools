@@ -16,7 +16,8 @@
 # Build settings:
 # - NO_ISA_EXTENSIONS: Tracy otherwise compiles with -march=native. The CPU
 #   baseline is set below instead: AVX2 on x86_64 (upstream's Windows build
-#   uses /arch:AVX2 too), the compiler default on arm64.
+#   uses /arch:AVX2 too; every Intel Mac that runs macOS 26 has it), the
+#   compiler default on arm64.
 # - The libraries Tracy can take from the system (GLFW, FreeType, pugixml,
 #   libcurl) are downloaded and linked statically instead, so the programs do
 #   not depend on what the build machine had installed. On macOS libcurl is
@@ -49,7 +50,7 @@ homepage         = "https://github.com/wolfpld/tracy"
 version          = "0.14.1"
 upstream_version = "v0.14.1"
 license          = ["BSD-3-Clause", "BSD-2-Clause", "MIT", "Zlib", "Apache-2.0", "NCSA", "FTL", "curl", "HTMLTIDY", "OFL-1.1"]
-platforms        = ["windows-x86_64", "windows-arm64", "linux-x86_64", "linux-arm64", "macos-arm64"]
+platforms        = ["windows-x86_64", "windows-arm64", "linux-x86_64", "linux-arm64", "macos-x86_64", "macos-arm64"]
 
 [source]
 git    = "https://github.com/wolfpld/tracy.git"
@@ -88,6 +89,9 @@ args = ["-DLEGACY=ON", "-DGLFW_BUILD_WAYLAND=ON", "-DGLFW_BUILD_X11=ON", "-DDOWN
 env = { CFLAGS = "/arch:AVX2", CXXFLAGS = "/arch:AVX2" }
 
 [build.linux-x86_64]
+env = { CFLAGS = "-march=x86-64-v3", CXXFLAGS = "-march=x86-64-v3" }
+
+[build.macos-x86_64]
 env = { CFLAGS = "-march=x86-64-v3", CXXFLAGS = "-march=x86-64-v3" }
 
 [executables]
