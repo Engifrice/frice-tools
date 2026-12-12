@@ -34,6 +34,7 @@ flatten  = true                # drop the archive's folders
 #   args       = ["-DOPTION=ON"]      # added to the configure command
 #   target     = "app"                # built instead of the default target
 #   pick       = ["Release/app{exe}"] # from the build tree; {exe} is ".exe" on Windows
+#   env        = { CFLAGS = "-I{src}/include" } # added to the environment; {src} is the source
 
 # Overrides per OS ([build.windows]) and per platform ([build.linux-x86_64]),
 # applied in that order: 'args' are appended, other keys replace earlier values.

@@ -15,6 +15,8 @@ when cl is not already on PATH, or Visual Studio's clang-cl).
 The compiler and CMake settings shared by every source build of a platform
 (CPU baseline, C runtime, macOS deployment target) come from platforms.toml:
 build_env is added to the environment, cmake_args to every configure.
+In the values of build_env and the tool's env, {src} stands for the source
+directory (for example CFLAGS = "-I{src}/other_include").
 Commands write to build/<platform>/logs/<tool>.log; a failure shows its end.
 """
 
@@ -31,6 +33,8 @@ from archive import FILE, LINK, extract, select_all
 from fetch import checkout_git, commit_time, fetch, fetch_git
 
 LOG_TAIL = 60
+# In build_env and a tool's env, the source directory.
+SRC_PLACEHOLDER = "{src}"
 
 # vcvarsall.bat argument for a native build on each Windows ISA.
 VCVARS_ARCH = {"x86_64": "x64", "arm64": "arm64"}
@@ -141,7 +145,7 @@ def build_environment(
     source_date_epoch: int | None = None,
 ) -> dict[str, str]:
     """The environment for configuring and building one tool."""
-    settings = {**platform_env, **tool_env}
+    settings = {name: value.replace(SRC_PLACEHOLDER, str(source)) for name, value in {**platform_env, **tool_env}.items()}
     environment = compiler_environment(os_name, isa, settings.get("CC"), settings.get("CXX"))
     environment.update(settings)
     path = _take_path(environment)

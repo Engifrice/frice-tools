@@ -59,6 +59,16 @@ into     = "bin"
 [build.windows]
 env = { CC = "clang-cl", CXX = "clang-cl" }
 
+# libktx pairs basisu's zstd.h (1.5.x before 1.5.6) with its own copy of
+# zstd_errors.h in other_include/, given with -isystem. Newer zstd moved
+# ZSTD_getErrorCode from zstd_errors.h to zstd.h, so a newer zstd_errors.h
+# found first breaks the build ("call to undeclared function
+# 'ZSTD_getErrorCode'"). GitHub's Intel macOS runner has Homebrew's zstd 1.5.7
+# in /usr/local, and that header won there. -I is searched before -isystem,
+# CPATH and the default directories, so KTX's own copy always wins.
+[build.macos]
+env = { CFLAGS = "-I{src}/other_include" }
+
 [executables]
 ktx = "bin/ktx"
 

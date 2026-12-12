@@ -40,6 +40,7 @@ PLATFORM_OPTIONAL = ("container",)
 PLATFORM_TABLES = ("build_env", "cmake_args")  # settings for source builds
 ENV_NAME_RE = re.compile(r"^[A-Za-z_][A-Za-z0-9_]*$")
 PICK_PLACEHOLDERS = ("exe",)
+ENV_PLACEHOLDERS = ("src",)
 ZERO_SHA256 = "0" * 64
 FILL_IN = "@FILL-IN@"
 # Entries of toolset.toml 'removed': a tool, or one key of a tool's entries.
@@ -255,6 +256,10 @@ def check_tool(tool: Tool, platforms: dict[str, dict], report: _Reporter) -> Non
             for placeholder in PLACEHOLDER_RE.findall(pattern):
                 if placeholder not in PICK_PLACEHOLDERS:
                     report(f"build.pick[{index}]: unknown placeholder {{{placeholder}}} (allowed: {{exe}})")
+        for name, value in sorted(build.get("env", {}).items()):
+            for placeholder in PLACEHOLDER_RE.findall(value):
+                if placeholder not in ENV_PLACEHOLDERS:
+                    report(f"build.env.{name}: unknown placeholder {{{placeholder}}} (allowed: {{src}})")
 
     if "cmake" not in strategies.values() and "uses" in spec["build"]:
         report("build.uses: only used by strategy \"cmake\"")
